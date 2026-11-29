@@ -1,0 +1,97 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Project {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  titleEn       String
+  titleFr       String
+  descriptionEn String
+  descriptionFr String
+  category      String
+  imageUrl      String
+  createdAt     DateTime @default(now())
+}
+
+model Property {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  title          String
+  neighborhood   String
+  address        String
+  priceLabel     String
+  bedsLabel      String
+  availableCount Int
+  specialOffer   String?
+  heroImage      String
+  galleryImages  String
+  about          String
+  amenities      String
+  features       String
+  subways        String
+  agentName      String
+  agentPhone     String
+  createdAt      DateTime @default(now())
+  units          Unit[]
+}
+
+model Unit {
+  id             Int      @id @default(autoincrement())
+  unitNumber     String
+  propertyId     Int
+  property       Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  beds           Int
+  baths          Int
+  price          Int
+  sqft           Int?
+  leaseTerm      String?
+  available      Boolean  @default(true)
+  images         String
+  floorPlanImage String?
+
+  @@unique([propertyId, unitNumber])
+}
+
+model Inquiry {
+  id           Int      @id @default(autoincrement())
+  type         String
+  name         String
+  email        String
+  phone        String?
+  message      String
+  propertySlug String?
+  unitNumber   String?
+  createdAt    DateTime @default(now())
+}
+
+model MaintenanceRequest {
+  id            Int      @id @default(autoincrement())
+  residentEmail String
+  tenantId      String
+  category      String
+  description   String
+  urgency       String
+  status        String   @default("PENDING")
+  createdAt     DateTime @default(now())
+}
+
+model ResidentPayment {
+  id            Int      @id @default(autoincrement())
+  residentEmail String
+  tenantId      String
+  amount        Float
+  method        String
+  status        String   @default("COMPLETED")
+  createdAt     DateTime @default(now())
+}
