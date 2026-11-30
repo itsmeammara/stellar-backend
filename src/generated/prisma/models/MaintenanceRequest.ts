@@ -1113,6 +1113,7 @@ export type MaintenanceRequestCreateManyArgs<ExtArgs extends runtime.Types.Exten
    * The data used to create many MaintenanceRequests.
    */
   data: Prisma.MaintenanceRequestCreateManyInput | Prisma.MaintenanceRequestCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1131,6 +1132,7 @@ export type MaintenanceRequestCreateManyAndReturnArgs<ExtArgs extends runtime.Ty
    * The data used to create many MaintenanceRequests.
    */
   data: Prisma.MaintenanceRequestCreateManyInput | Prisma.MaintenanceRequestCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

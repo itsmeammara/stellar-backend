@@ -612,6 +612,7 @@ export type UnitCreateOrConnectWithoutPropertyInput = {
 
 export type UnitCreateManyPropertyInputEnvelope = {
   data: Prisma.UnitCreateManyPropertyInput | Prisma.UnitCreateManyPropertyInput[]
+  skipDuplicates?: boolean
 }
 
 export type UnitUpsertWithWhereUniqueWithoutPropertyInput = {
@@ -1456,6 +1457,7 @@ export type UnitCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * The data used to create many Units.
    */
   data: Prisma.UnitCreateManyInput | Prisma.UnitCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1474,6 +1476,7 @@ export type UnitCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Units.
    */
   data: Prisma.UnitCreateManyInput | Prisma.UnitCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -1099,6 +1099,7 @@ export type ResidentPaymentCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many ResidentPayments.
    */
   data: Prisma.ResidentPaymentCreateManyInput | Prisma.ResidentPaymentCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1117,6 +1118,7 @@ export type ResidentPaymentCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many ResidentPayments.
    */
   data: Prisma.ResidentPaymentCreateManyInput | Prisma.ResidentPaymentCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
