@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
-import { PropertiesService } from './properties.service';
+import { PropertiesService } from './properties.service.js';
 
 @Controller('properties')
 export class PropertiesController {

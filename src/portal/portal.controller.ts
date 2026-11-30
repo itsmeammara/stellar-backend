@@ -3,7 +3,7 @@ import {
   PortalService,
   type CreateMaintenanceDto,
   type CreatePaymentDto,
-} from './portal.service';
+} from './portal.service.js';
 
 @Controller('portal')
 export class PortalController {

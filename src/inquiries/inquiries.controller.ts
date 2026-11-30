@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import { InquiriesService, type CreateInquiryDto } from './inquiries.service';
+import { InquiriesService, type CreateInquiryDto } from './inquiries.service.js';
 
 @Controller('inquiries')
 export class InquiriesController {
